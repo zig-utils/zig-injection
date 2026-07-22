@@ -5,7 +5,9 @@
 //! made for behavior covered by executable differential tests.
 
 pub const version = "0.0.0-dev";
+pub const sql = @import("sql.zig");
 
 test {
     _ = version;
+    _ = sql;
 }
