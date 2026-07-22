@@ -6,8 +6,10 @@
 
 pub const version = "0.0.0-dev";
 pub const sql = @import("sql.zig");
+pub const sqli = @import("sqli.zig");
 
 test {
     _ = version;
     _ = sql;
+    _ = sqli;
 }

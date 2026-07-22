@@ -18,6 +18,25 @@ pantry install
 zig build test
 ```
 
+## Native API
+
+Reusable state keeps inspection allocation-free:
+
+```zig
+const injection = @import("injection");
+
+var state: injection.sqli.State = .{};
+const result = injection.sqli.detect("1 UNION SELECT secret", &state);
+if (result.is_sqli) {
+    // result.reason and result.fingerprintBytes() are valid immediately.
+}
+```
+
+Input remains caller-owned. Token offsets refer to byte positions in that input,
+and fixed-capacity exhaustion is reported through `Result.truncated`. The API is
+usable now, but full libinjection 4 compatibility is gated on the pinned
+differential corpus and the INJECT-04 folding/fingerprint work.
+
 ## Roadmap
 
 Implementation and compatibility work is tracked by the
@@ -26,4 +45,3 @@ Implementation and compatibility work is tracked by the
 ## License
 
 MIT. Upstream test fixtures retain their original notices and licenses.
-

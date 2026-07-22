@@ -82,9 +82,16 @@ pub const State = struct {
 /// is meaningful to SQL injection fingerprints. All lengths and offsets are
 /// bytes, not Unicode scalar values, matching HTTP payload and C ABI semantics.
 pub fn tokenize(input: []const u8, state: *State) void {
-    state.reset();
+    tokenizeFrom(input, 0, state);
+}
 
-    var cursor: usize = 0;
+/// Tokenize a suffix while retaining offsets relative to the original input.
+/// This supports quote-context differential passes without copying payloads.
+pub fn tokenizeFrom(input: []const u8, start_offset: usize, state: *State) void {
+    state.reset();
+    if (start_offset >= input.len) return;
+
+    var cursor = start_offset;
     while (cursor < input.len) {
         if (isSpace(input[cursor])) {
             cursor += 1;
