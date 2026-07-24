@@ -10,6 +10,19 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
 
+    // Static library exposing the versioned C ABI (see include/zig_injection.h).
+    const lib = b.addLibrary(.{
+        .name = "zig-injection",
+        .linkage = .static,
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/c_api.zig"),
+            .target = target,
+            .optimize = optimize,
+        }),
+    });
+    lib.installHeader(b.path("include/zig_injection.h"), "zig_injection.h");
+    b.installArtifact(lib);
+
     const tests = b.addTest(.{
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/root.zig"),
@@ -26,4 +39,5 @@ pub fn build(b: *std.Build) void {
     });
     const check_step = b.step("check", "Compile the public module");
     check_step.dependOn(&check.step);
+    check_step.dependOn(&lib.step);
 }

@@ -6,10 +6,12 @@
 pub const version = "0.0.0-dev";
 pub const sqli = @import("sqli.zig");
 pub const xss = @import("xss.zig");
+pub const c_api = @import("c_api.zig");
 
 test {
     _ = version;
     _ = sqli;
     _ = xss;
+    _ = c_api;
     _ = @import("corpus_validate.zig");
 }
