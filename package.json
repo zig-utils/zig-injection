@@ -1,6 +1,6 @@
 {
   "name": "zig-injection",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Allocation-free SQL injection and XSS detection for Zig, a faithful libinjection port.",
   "license": "MIT",
   "repository": {
