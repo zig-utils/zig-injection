@@ -1,0 +1,18 @@
+{
+  "name": "zig-injection",
+  "version": "0.0.0",
+  "description": "Allocation-free SQL injection and XSS detection for Zig, a faithful libinjection port.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zig-utils/zig-injection.git"
+  },
+  "scripts": {
+    "release": "pantry release patch --yes",
+    "release:minor": "pantry release minor --yes",
+    "release:major": "pantry release major --yes"
+  },
+  "dependencies": {
+    "ziglang.org": "^0.17.0"
+  }
+}
