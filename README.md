@@ -42,6 +42,16 @@ differential corpus and the INJECT-04 folding/fingerprint work.
 Implementation and compatibility work is tracked by the
 [INJECT roadmap](https://github.com/zig-utils/zig-injection/issues/1).
 
+## Community
+
+For help, discussion about best practices, or any other conversation that would benefit from being searchable:
+
+[Discussions on GitHub](https://github.com/zig-utils/zig-injection/discussions)
+
+For casual chit-chat with others using this package:
+
+[Join the Stacks Discord Server](https://stacksjs.com/discord)
+
 ## License
 
 MIT. Upstream test fixtures retain their original notices and licenses.
