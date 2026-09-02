@@ -2,3 +2,4 @@
 zig-out/
 pantry/
 .DS_Store
+dist/

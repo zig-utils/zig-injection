@@ -21,8 +21,7 @@ jobs:
         with:
           version: 0.17.0-dev.1441+d5181a9c9
 
-      # Cross-compile the static library + header into zig-out/cross/<target>/,
-      # the layout the pantry action auto-packages for the GitHub release.
+      # Cross-compile the static library + header into zig-out/cross/<target>/.
       - name: Cross-compile static libraries
         run: |
           for target in \
@@ -34,15 +33,35 @@ jobs:
             zig build -Dtarget="$target" -Doptimize=ReleaseFast -p "zig-out/cross/$target"
           done
 
-      # The pantry action publishes to the registry and natively creates the
-      # GitHub release: it auto-packages zig-out/cross/*, extracts the changelog,
-      # attaches checksums, and marks the release latest.
+      # Packaged here rather than by the action's `auto` mode, whose output is a
+      # property of whatever that action is on the day: v0.1.0 shipped
+      # zig-injection-0.1.0-<target>.tar.gz with a checksum beside each file, and
+      # the same setting later produced ziginjection-<target>.zip, hyphen
+      # stripped, version dropped, format changed. Anyone with a pinned download
+      # URL was broken by an upgrade this repository never asked for. Naming them
+      # here keeps that decision local, and matches zig-sftp.
+      - name: Package release archives
+        run: |
+          mkdir -p dist
+          for target in \
+            x86_64-linux-musl \
+            aarch64-linux-musl \
+            x86_64-macos \
+            aarch64-macos \
+            x86_64-windows; do
+            tar -C "zig-out/cross/$target" -czf "dist/zig-injection-$target.tar.gz" .
+          done
+          ls -l dist
+
+      # The pantry action publishes to the registry and creates the GitHub
+      # release: it attaches dist/*.tar.gz, writes a sha256 checksums.txt over
+      # them, generates the notes from git history, and marks the release latest.
       - uses: home-lang/pantry/packages/action@main
         with:
           publish: zig
           install: false
           release: true
-          release-files: auto
+          release-files: dist/*.tar.gz
           release-changelog: auto
           release-checksums: true
           token: ${{ secrets.PANTRY_TOKEN }}
